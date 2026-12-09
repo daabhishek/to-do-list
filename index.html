@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reminders — Glass To-Do</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient macOS-inspired wallpaper orbs -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <main class="glass-window">
+    <!-- macOS Window Top Bar -->
+    <header class="window-header">
+      <div class="traffic-lights">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <span class="window-title">Reminders</span>
+      <span id="date-display" class="date-badge"></span>
+    </header>
+
+    <!-- App Title & Summary -->
+    <section class="hero-bar">
+      <div>
+        <h1>Today</h1>
+        <p id="task-counter">0 tasks remaining</p>
+      </div>
+      <div class="filter-pills">
+        <button class="pill active" data-filter="all">All</button>
+        <button class="pill" data-filter="active">Pending</button>
+        <button class="pill" data-filter="completed">Done</button>
+      </div>
+    </section>
+
+    <!-- Add New Task Input -->
+    <form id="todo-form" class="input-glass">
+      <select id="category-select" aria-label="Category">
+        <option value="Work">Work</option>
+        <option value="Study">Study</option>
+        <option value="Personal">Personal</option>
+      </select>
+      <input
+        type="text"
+        id="todo-input"
+        placeholder="New Reminder..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="add-btn" aria-label="Add task">+</button>
+    </form>
+
+    <!-- Task List -->
+    <ul id="todo-list" class="todo-list"></ul>
+
+    <!-- Footer Actions -->
+    <footer class="window-footer">
+      <button id="clear-completed" class="text-btn">Clear Completed</button>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
