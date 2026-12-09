@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reminders — Glass To-Do</title>
+  <title>Reminders & Focus — Glass Workspace</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -12,57 +12,108 @@
   <div class="bg-orb orb-2"></div>
   <div class="bg-orb orb-3"></div>
 
-  <main class="glass-window">
-    <!-- macOS Window Top Bar -->
-    <header class="window-header">
-      <div class="traffic-lights">
-        <span class="dot red"></span>
-        <span class="dot yellow"></span>
-        <span class="dot green"></span>
-      </div>
-      <span class="window-title">Reminders</span>
-      <span id="date-display" class="date-badge"></span>
-    </header>
+  <div class="workspace-grid">
+    <!-- LEFT: Main Apple Frosted Glass To-Do Window -->
+    <main class="glass-window todo-panel">
+      <header class="window-header">
+        <div class="traffic-lights">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <span class="window-title">Reminders</span>
+        <span id="date-display" class="date-badge"></span>
+      </header>
 
-    <!-- App Title & Summary -->
-    <section class="hero-bar">
-      <div>
-        <h1>Today</h1>
-        <p id="task-counter">0 tasks remaining</p>
-      </div>
-      <div class="filter-pills">
-        <button class="pill active" data-filter="all">All</button>
-        <button class="pill" data-filter="active">Pending</button>
-        <button class="pill" data-filter="completed">Done</button>
-      </div>
-    </section>
+      <section class="hero-bar">
+        <div>
+          <h1>Today</h1>
+          <p id="task-counter">0 tasks remaining</p>
+        </div>
+        <div class="filter-pills">
+          <button class="pill active" data-filter="all">All</button>
+          <button class="pill" data-filter="active">Pending</button>
+          <button class="pill" data-filter="completed">Done</button>
+        </div>
+      </section>
 
-    <!-- Add New Task Input -->
-    <form id="todo-form" class="input-glass">
-      <select id="category-select" aria-label="Category">
-        <option value="Work">Work</option>
-        <option value="Study">Study</option>
-        <option value="Personal">Personal</option>
-        <option value="Learning New Skill">Learning New Skill</option>
-      </select>
-      <input
-        type="text"
-        id="todo-input"
-        placeholder="New Reminder..."
-        autocomplete="off"
-        required
-      />
-      <button type="submit" class="add-btn" aria-label="Add task">+</button>
-    </form>
+      <form id="todo-form" class="input-glass">
+        <select id="category-select" aria-label="Category">
+          <option value="Work">Work</option>
+          <option value="Study">Study</option>
+          <option value="Personal">Personal</option>
+          <option value="Learning New Skill">Learning New Skill</option>
+        </select>
+        <input
+          type="text"
+          id="todo-input"
+          placeholder="New Reminder..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="add-btn" aria-label="Add task">+</button>
+      </form>
 
-    <!-- Task List -->
-    <ul id="todo-list" class="todo-list"></ul>
+      <ul id="todo-list" class="todo-list"></ul>
 
-    <!-- Footer Actions -->
-    <footer class="window-footer">
-      <button id="clear-completed" class="text-btn">Clear Completed</button>
-    </footer>
-  </main>
+      <footer class="window-footer">
+        <button id="clear-completed" class="text-btn">Clear Completed</button>
+      </footer>
+    </main>
+
+    <!-- RIGHT: Two Stacked Frosted Glass Rectangles -->
+    <aside class="right-widgets">
+      <!-- Rectangle 1: Stopwatch -->
+      <section class="glass-window widget-card">
+        <header class="widget-header">
+          <span class="widget-badge badge-blue">Stopwatch</span>
+          <span class="widget-sub">Elapsed Time</span>
+        </header>
+
+        <div id="sw-display" class="clock-readout">00:00.00</div>
+
+        <div class="widget-controls">
+          <button id="sw-start" class="ctrl-btn btn-primary">Start</button>
+          <button id="sw-lap" class="ctrl-btn btn-secondary" disabled>Lap</button>
+          <button id="sw-reset" class="ctrl-btn btn-secondary">Reset</button>
+        </div>
+
+        <ul id="sw-laps" class="lap-list"></ul>
+      </section>
+
+      <!-- Rectangle 2: Countdown Timer -->
+      <section class="glass-window widget-card">
+        <header class="widget-header">
+          <span class="widget-badge badge-orange">Timer</span>
+          <span id="timer-status" class="widget-sub">Focus Session</span>
+        </header>
+
+        <div id="timer-display" class="clock-readout">25:00</div>
+
+        <div class="preset-row">
+          <button class="preset-pill" data-mins="5">5m</button>
+          <button class="preset-pill active" data-mins="25">25m</button>
+          <button class="preset-pill" data-mins="45">45m</button>
+          <div class="custom-min-wrap">
+            <input
+              type="number"
+              id="custom-mins"
+              min="1"
+              max="180"
+              placeholder="Min"
+              aria-label="Custom minutes"
+            />
+            <button id="set-custom-btn" class="mini-set-btn">Set</button>
+          </div>
+        </div>
+
+        <div class="widget-controls">
+          <button id="timer-start" class="ctrl-btn btn-orange">Start</button>
+          <button id="timer-reset" class="ctrl-btn btn-secondary">Reset</button>
+        </div>
+      </section>
+    </aside>
+  </div>
 
   <script src="script.js"></script>
 </body>

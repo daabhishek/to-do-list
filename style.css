@@ -1,12 +1,13 @@
 :root {
-  --glass-bg: rgba(255, 255, 255, 0.22);
-  --glass-card: rgba(255, 255, 255, 0.34);
-  --glass-border: rgba(255, 255, 255, 0.45);
+  --glass-bg: rgba(255, 255, 255, 0.24);
+  --glass-card: rgba(255, 255, 255, 0.36);
+  --glass-border: rgba(255, 255, 255, 0.48);
   --text-primary: #1d1d1f;
   --text-secondary: rgba(29, 29, 31, 0.62);
   --accent-blue: #007aff;
   --accent-purple: #af52de;
   --accent-orange: #ff9500;
+  --accent-green: #34c759;
 }
 
 * {
@@ -23,8 +24,8 @@ body {
   align-items: center;
   justify-content: center;
   background: linear-gradient(135deg, #c9d6ff 0%, #e2e2e2 45%, #f5d0fe 100%);
-  overflow: hidden;
-  padding: 20px;
+  overflow-x: hidden;
+  padding: 24px;
   color: var(--text-primary);
 }
 
@@ -35,6 +36,7 @@ body {
   filter: blur(80px);
   z-index: 0;
   opacity: 0.75;
+  pointer-events: none;
 }
 .orb-1 {
   width: 380px;
@@ -58,12 +60,26 @@ body {
   left: 18%;
 }
 
-/* Main Apple Frosted Glass Window */
-.glass-window {
+/* Side-by-Side Workspace Layout */
+.workspace-grid {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 520px;
+  max-width: 920px;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.right-widgets {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Shared Apple Frosted Glass Surface */
+.glass-window {
   background: var(--glass-bg);
   backdrop-filter: blur(28px) saturate(180%);
   -webkit-backdrop-filter: blur(28px) saturate(180%);
@@ -71,7 +87,12 @@ body {
   border-radius: 26px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.14),
     inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  padding: 22px 26px;
+  padding: 22px 24px;
+}
+
+.todo-panel {
+  display: flex;
+  flex-direction: column;
 }
 
 /* macOS Header Bar */
@@ -79,7 +100,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .traffic-lights {
@@ -112,7 +133,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
   gap: 12px;
   flex-wrap: wrap;
 }
@@ -164,24 +185,26 @@ body {
   background: var(--glass-card);
   border: 1px solid var(--glass-border);
   border-radius: 16px;
-  padding: 6px 8px 6px 12px;
-  margin-bottom: 18px;
+  padding: 6px 8px 6px 10px;
+  margin-bottom: 16px;
 }
 
 .input-glass select {
   border: none;
-  background: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.5);
   padding: 6px 8px;
   border-radius: 10px;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--text-primary);
   outline: none;
   cursor: pointer;
+  max-width: 135px;
 }
 
 .input-glass input {
   flex: 1;
+  min-width: 0;
   border: none;
   background: transparent;
   font-size: 0.95rem;
@@ -203,6 +226,7 @@ body {
   font-size: 1.3rem;
   line-height: 1;
   cursor: pointer;
+  flex-shrink: 0;
   transition: transform 0.15s ease, background 0.2s ease;
 }
 
@@ -214,7 +238,8 @@ body {
 /* Task List */
 .todo-list {
   list-style: none;
-  max-height: 320px;
+  flex: 1;
+  max-height: 360px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -229,7 +254,7 @@ body {
   background: var(--glass-card);
   border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 16px;
-  padding: 12px 14px;
+  padding: 11px 13px;
   transition: all 0.2s ease;
 }
 
@@ -241,14 +266,14 @@ body {
 .todo-left {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   flex: 1;
+  min-width: 0;
 }
 
-/* Apple Circular Radio Checkbox */
 .check-circle {
-  width: 22px;
-  height: 22px;
+  width: 21px;
+  height: 21px;
   border-radius: 50%;
   border: 2px solid var(--accent-blue);
   display: flex;
@@ -266,14 +291,14 @@ body {
 .todo-item.completed .check-circle::after {
   content: "✓";
   color: white;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
 }
 
 .todo-text {
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 500;
-  transition: all 0.2s ease;
+  word-break: break-word;
 }
 
 .todo-item.completed .todo-text {
@@ -282,16 +307,18 @@ body {
 }
 
 .tag {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 600;
   padding: 3px 8px;
   border-radius: 8px;
-  margin-right: 8px;
+  margin: 0 6px;
+  white-space: nowrap;
 }
 .tag-Work { background: rgba(0, 122, 255, 0.16); color: #005ecb; }
 .tag-Study { background: rgba(175, 82, 222, 0.16); color: #8929b8; }
 .tag-Personal { background: rgba(255, 149, 0, 0.18); color: #b86800; }
 .tag-Learning { background: rgba(52, 199, 89, 0.18); color: #1b8736; }
+
 .delete-btn {
   border: none;
   background: transparent;
@@ -300,7 +327,6 @@ body {
   cursor: pointer;
   padding: 2px 6px;
   border-radius: 8px;
-  transition: all 0.15s ease;
 }
 
 .delete-btn:hover {
@@ -308,9 +334,8 @@ body {
   color: #ff3b30;
 }
 
-/* Footer */
 .window-footer {
-  margin-top: 16px;
+  margin-top: 14px;
   display: flex;
   justify-content: flex-end;
 }
@@ -326,4 +351,179 @@ body {
 
 .text-btn:hover {
   color: var(--text-primary);
+}
+
+/* Right Side Cards: Stopwatch & Timer */
+.widget-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.widget-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.widget-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 10px;
+}
+.badge-blue {
+  background: rgba(0, 122, 255, 0.15);
+  color: #005ecb;
+}
+.badge-orange {
+  background: rgba(255, 149, 0, 0.18);
+  color: #b86800;
+}
+
+.widget-sub {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.clock-readout {
+  font-size: 2.35rem;
+  font-weight: 700;
+  letter-spacing: -1px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  margin: 8px 0 14px;
+  color: var(--text-primary);
+}
+
+.widget-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.ctrl-btn {
+  flex: 1;
+  border: none;
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.ctrl-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.ctrl-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--accent-blue);
+  color: #fff;
+}
+
+.btn-orange {
+  background: var(--accent-orange);
+  color: #fff;
+}
+
+.btn-pause {
+  background: #ff3b30;
+  color: #fff;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Stopwatch Laps */
+.lap-list {
+  list-style: none;
+  max-height: 76px;
+  overflow-y: auto;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lap-list li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.3);
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Timer Presets & Custom Input */
+.preset-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.preset-pill {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.35);
+  padding: 4px 9px;
+  border-radius: 9px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.preset-pill.active {
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--text-primary);
+}
+
+.custom-min-wrap {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  background: rgba(255, 255, 255, 0.42);
+  border-radius: 9px;
+  padding: 2px 4px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.custom-min-wrap input {
+  width: 44px;
+  border: none;
+  background: transparent;
+  font-size: 0.76rem;
+  padding: 2px 4px;
+  outline: none;
+  color: var(--text-primary);
+}
+
+.mini-set-btn {
+  border: none;
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Responsive Stack on Mobile/Narrow Screens */
+@media (max-width: 780px) {
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
 }
