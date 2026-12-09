@@ -291,7 +291,7 @@ body {
 .tag-Work { background: rgba(0, 122, 255, 0.16); color: #005ecb; }
 .tag-Study { background: rgba(175, 82, 222, 0.16); color: #8929b8; }
 .tag-Personal { background: rgba(255, 149, 0, 0.18); color: #b86800; }
-
+.tag-Learning { background: rgba(52, 199, 89, 0.18); color: #1b8736; }
 .delete-btn {
   border: none;
   background: transparent;
