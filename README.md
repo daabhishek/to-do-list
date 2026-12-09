@@ -4,9 +4,9 @@ A sleek, macOS-inspired frosted glass (glassmorphism) to-do list web application
 
 ## Preview
 
-![Reminders App Screenshot](./screenshot.png)
+![App Screenshot](https://t3.ftcdn.net/jpg/21/25/01/76/360_F_2125017625_2iHGtPO3NffL5kKIqIupBZgPsKWGQVft.jpg)
 
-> [View shared screenshot link](https://t3.ftcdn.net/jpg/21/25/01/76/360_F_2125017625_2iHGtPO3NffL5kKIqIupBZgPsKWGQVft.jpg)
+
 
 ## Features
 
