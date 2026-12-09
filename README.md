@@ -4,9 +4,10 @@ A sleek, macOS-inspired frosted glass (glassmorphism) to-do list web application
 
 ## Preview
 
-![App Screenshot](https://img.magnific.com/free-vector/trendy-glassmorphism-background-with-glossy-frosted-efect_1017-55317.jpg?semt=ais_hybrid&w=740&q=80)
+<!-- ![App Screenshot](https://img.magnific.com/free-vector/trendy-glassmorphism-background-with-glossy-frosted-efect_1017-55317.jpg?semt=ais_hybrid&w=740&q=80) -->
 
 
+![Reminders & Focus App Preview](./preview.png)
 
 ## Features
 
