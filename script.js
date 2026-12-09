@@ -7,12 +7,13 @@ const taskCounter = document.getElementById("task-counter");
 const clearCompletedBtn = document.getElementById("clear-completed");
 const filterPills = document.querySelectorAll(".pill");
 const dateDisplay = document.getElementById("date-display");
+const now = new Date();
+const weekday = now.toLocaleDateString("en-US", { weekday: "short" });
+const day = now.getDate();
+const month = now.toLocaleDateString("en-US", { month: "short" });
+const year = now.getFullYear();
 
-dateDisplay.textContent = new Date().toLocaleDateString("en-US", {
-  weekday: "short",
-  month: "short",
-  day: "numeric",
-});
+dateDisplay.textContent = `${weekday}, ${day} ${month} ${year}`;
 
 let tasks = JSON.parse(localStorage.getItem("apple_glass_todos")) || [
   { id: 1, text: "Review Python data structures", category: "Study", completed: false },
