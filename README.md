@@ -1,28 +1,86 @@
-# Reminders — Apple Glassmorphism To-Do App
+# 📝 Reminders: Apple Glassmorphism To-Do App
 
-A sleek, macOS-inspired frosted glass (glassmorphism) to-do list web application built with vanilla HTML, CSS, and JavaScript. Tasks are saved automatically in the browser using `localStorage`, so your reminders persist across page reloads.
+A sleek, macOS-inspired frosted-glass to-do list web app built with **vanilla HTML, CSS and JavaScript**. Tasks are saved automatically in the browser using `localStorage`, so your reminders persist across page reloads.
 
-## Preview
+> 🌱 My first GitHub project, built while learning HTML, CSS, JavaScript and Git/GitHub.
 
-<!-- ![App Screenshot](https://img.magnific.com/free-vector/trendy-glassmorphism-background-with-glossy-frosted-efect_1017-55317.jpg?semt=ais_hybrid&w=740&q=80) -->
+![Preview](preview.png)
 
 
-![Reminders & Focus App Preview](./preview.png)
+🔗 **Live Demo:** [Open the app](https://daabhishek.github.io/to-do-list/)
+<sub>💡 Tip: Ctrl/Cmd + click to open in a new tab</sub>
+---
 
-## Features
+## ✨ Features
 
-- **Apple Frosted-Glass UI:** Translucent `backdrop-filter: blur()` window with macOS traffic-light header controls and ambient gradient orbs.
-- **Category Tags:** Organize reminders under **Work**, **Study**, or **Personal** color-coded badges.
-- **Instant Filtering:** Switch seamlessly between **All**, **Pending**, and **Done** tasks.
-- **Persistent Storage:** Automatically saves, updates, and deletes tasks in `localStorage`.
-- **Live Task Counter & Date:** Displays today's date and tracks remaining pending tasks in real time.
+- 🪟 **Apple Frosted-Glass UI:** translucent `backdrop-filter: blur()` window with macOS traffic-light header controls and ambient gradient orbs
+- 🏷️ **Category Tags:** organize reminders under **Work**, **Study** or **Personal** color-coded badges
+- 🔎 **Instant Filtering:** switch between **All**, **Pending** and **Done** tasks
+- 💾 **Persistent Storage:** tasks are saved, updated and deleted in `localStorage`
+- 📅 **Live Task Counter & Date:** shows today's date and the number of pending tasks
+- ⏱️ **Stopwatch:** start, lap and reset
+- ⏳ **Timer:** preset durations with start and reset
 
-## Project Structure
+---
 
-```text
-apple-todo-app/
-├── index.html       # Main HTML layout and structure
-├── style.css        # Glassmorphism styling, blur effects, and responsive layout
-├── script.js        # Task management logic, filters, and localStorage sync
-├── screenshot.png   # App preview image displayed in README
-└── README.md        # Project documentation
+## 🛠️ Built With
+
+| Technology | Used For |
+|------------|----------|
+| HTML5 | Page structure and layout |
+| CSS3 | Glassmorphism styling, blur effects, responsive layout |
+| JavaScript (ES6) | Task logic, filters, timers and `localStorage` sync |
+| Git & GitHub | Version control and hosting |
+
+---
+
+## 📁 Project Structure
+
+```
+to-do-list/
+├── index.html     # Main HTML layout and structure
+├── style.css      # Glassmorphism styling and responsive layout
+├── script.js      # Task logic, filters, stopwatch, timer and localStorage
+├── favicon.png    # Browser tab icon
+├── preview.png    # App preview image shown in README
+└── README.md      # Project documentation
+```
+
+---
+
+## ▶️ Run Locally
+
+```bash
+git clone https://github.com/daabhishek/to-do-list.git
+cd to-do-list
+```
+
+Then open `index.html` in your browser. No installation is needed.
+
+---
+
+## 📚 What I Learned
+
+- Structuring a web page with semantic HTML
+- Styling with CSS, including `backdrop-filter`, gradients and responsive layouts
+- DOM manipulation and event handling in JavaScript
+- Saving and loading data with `localStorage`
+- Using Git and GitHub: commits, pushes and keeping a repository organized
+
+---
+
+## 👤 Author
+
+**Abhishek Dwivedi**
+
+📧 [abhidwwork@gmail.com](mailto:abhidwwork@gmail.com) • 💼 [LinkedIn](https://www.linkedin.com/in/daabhishek/) • 🐙 [GitHub](https://github.com/daabhishek)
+
+---
+
+<div align="center">
+
+⭐ **If you liked this project, please give it a star!** ⭐
+
+*Built with 💙 using HTML, CSS & JavaScript*
+
+</div>
