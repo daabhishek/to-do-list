@@ -73,7 +73,10 @@ Then open `index.html` in your browser. No installation is needed.
 
 **Abhishek Dwivedi**
 
+<div align="center">
+
 📧 [abhidwwork@gmail.com](mailto:abhidwwork@gmail.com) • 💼 [LinkedIn](https://www.linkedin.com/in/daabhishek/) • 🐙 [GitHub](https://github.com/daabhishek)
+</div>
 
 ---
 
